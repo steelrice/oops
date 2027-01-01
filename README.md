@@ -33,7 +33,7 @@ node --test tests/
 **Gia hạn:** dán token mới trên một máy (Cài đặt → Kết nối GitHub). Máy kia tự nhận nếu mở app trước khi token cũ hết hạn.
 **Mất máy:** xóa token trên GitHub, tạo token mới rồi dán lại.
 
-App chạy ở `https://oops.sonthao.io` (bản ghi DNS: CNAME `oops` → `steelrice.github.io`). Đổi tên miền thì sửa file `CNAME` và `APP_DOMAINS` trong `config/app.config.js`; địa chỉ không có trong đó sẽ chạy ở chế độ thử. Muốn đổi tên repo dữ liệu thì sửa `dataRepo` trong `config/app.config.js`.
+App chạy ở `https://oops.sonthao.io.vn` (bản ghi DNS: CNAME `oops` → `steelrice.github.io`). Đổi tên miền thì sửa file `CNAME` và `APP_DOMAINS` trong `config/app.config.js`; địa chỉ không có trong đó sẽ chạy ở chế độ thử. Muốn đổi tên repo dữ liệu thì sửa `dataRepo` trong `config/app.config.js`.
 
 ## Dữ liệu nằm ở đâu
 

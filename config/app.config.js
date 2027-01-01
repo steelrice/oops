@@ -1,6 +1,6 @@
 // Cấu hình chung. Địa chỉ nào được coi là bản thật thì nằm ở đây, mọi địa chỉ khác là chạy thử.
 const GITHUB_OWNER = 'steelrice';          // tài khoản chứa repo dữ liệu, dùng khi mở bằng tên miền riêng
-const APP_DOMAINS = ['oops.sonthao.io'];   // đổi tên miền: sửa ở đây và trong file CNAME
+const APP_DOMAINS = ['oops.sonthao.io.vn'];   // đổi tên miền: sửa ở đây và trong file CNAME
 const params = new URLSearchParams(location.search);
 const onGithubIo = location.hostname.endsWith('.github.io');
 const live = onGithubIo || APP_DOMAINS.includes(location.hostname);
