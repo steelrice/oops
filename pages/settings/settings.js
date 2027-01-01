@@ -77,7 +77,7 @@ export class SettingsPage extends Page {
     if (a === 'sync') { await store.flush(); await store.refresh(); this.app.toast(store.status === 'ok' ? 'Đã đồng bộ' : 'Chưa đồng bộ được, thử lại sau', { icon: store.status === 'ok' ? 'check' : 'alert' }); }
     if (a === 'logout') {
       if (store.queue.length && !confirm('Còn thay đổi chưa lưu lên GitHub. Thoát sẽ mất các thay đổi này. Vẫn thoát?')) return;
-      if (!confirm('Thoát khỏi máy này? Lần sau phải nhập lại mã PIN.')) return;
+      if (!confirm(CONFIG.demo ? 'Thoát khỏi máy này? Lần sau phải nhập lại mã PIN.' : 'Thoát khỏi máy này? Token sẽ bị xóa khỏi máy, lần sau phải dán lại.')) return;
       logout(); store.reset();
       location.hash = '/pin'; location.reload();
     }

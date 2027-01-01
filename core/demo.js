@@ -110,5 +110,5 @@ export async function seedDemo() {
     ['can', 'kt', 2, 9], ['wing', 'kg', 6, 4], ['greens', 'hr', 2, 2], ['carrot', 'hr', 3, 2], ['egg', 'k1', 6, 3], ['bottle', 'k2', 3, 9],
   ].map(([food, zone, qty, ago]) => ({ food, zone, qty, date: day(ago), by: 'vo' })) });
   const exp = new Date(); exp.setDate(exp.getDate() + 12);
-  await setup({ token: 'demo', pinChong: '111111', pinVo: '222222', expires: exp.toISOString() });
+  await setup({ token: 'demo', pins: { chong: '111111', vo: '222222' }, expires: exp.toISOString() });
 }

@@ -25,24 +25,27 @@ node --test tests/
 3. **Tạo repo `oops-data`** (Private), để trống (tick "Add a README" cho repo có nhánh `main`).
 4. **Tạo token**: https://github.com/settings/personal-access-tokens/new
    - Loại: Fine-grained
-   - Repository access: *Only select repositories* → chọn `oops` và `oops-data`
+   - Repository access: *Only select repositories* → chỉ chọn `oops-data`
    - Permissions → Repository → **Contents: Read and write**
    - Expiration: 1 năm
-5. Trên **máy chồng**: mở link app bằng Safari → Chia sẻ → **Thêm vào màn hình chính** → mở Oops từ icon → dán token, đặt PIN chồng và PIN vợ.
-6. Trên **máy vợ**: mở link, thêm vào màn hình chính, mở từ icon, nhập PIN của vợ.
+5. Trên **từng máy**: mở link app bằng Safari → Chia sẻ → **Thêm vào màn hình chính** → mở Oops từ icon → chọn Chồng hoặc Vợ, dán token, đặt mã PIN. Hai máy dán **cùng một token**.
 
-App tự đọc tên GitHub và tên repo từ địa chỉ web, không cần sửa code. Muốn đổi tên repo dữ liệu thì sửa `dataRepo` trong `config/app.config.js`.
+**Gia hạn:** dán token mới trên một máy (Cài đặt → Kết nối GitHub). Máy kia tự nhận nếu mở app trước khi token cũ hết hạn.
+**Mất máy:** xóa token trên GitHub, tạo token mới rồi dán lại.
+
+App tự đọc tên GitHub từ địa chỉ web, không cần sửa code. Muốn đổi tên repo dữ liệu thì sửa `dataRepo` trong `config/app.config.js`.
 
 ## Dữ liệu nằm ở đâu
 
 | Chỗ | Nội dung |
 |---|---|
-| `oops/config/keys.json` | Token đã mã hóa bằng PIN. Công khai nhưng không đọc được nếu không có PIN |
+| Trong từng điện thoại | Token và mã PIN. Không đưa lên repo `oops` công khai |
 | `oops-data/data/2026-12.json` | Khoản chi và lần nhận tiền của từng tháng |
 | `oops-data/meta.json` | Nhóm chi, khoản lặp lại |
 | `oops-data/notes.json` | Ghi chú dùng chung |
 | `oops-data/fridge.json` | Đồ trong tủ lạnh (theo đợt bỏ vào) |
-| `oops-data/secret.json` | Khóa dùng khi quên PIN (chỉ đọc được bằng token) |
+| `oops-data/devices.json` | Ngày kết nối của từng máy |
+| `oops-data/renew.json` | Token mới khi gia hạn, khóa bằng token cũ, để máy kia tự lấy |
 
 Mỗi lần lưu là một commit trong `oops-data`, nên xóa nhầm vẫn khôi phục được từ lịch sử repo.
 

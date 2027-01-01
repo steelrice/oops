@@ -1,4 +1,4 @@
-// Mã hóa token bằng PIN. Token được khóa bằng khóa K; K được khóa riêng bằng PIN của từng người.
+// Khóa token trong máy bằng PIN. Token được khóa bằng khóa K; K được khóa bằng PIN.
 import { CONFIG } from '../config/app.config.js';
 
 const enc = new TextEncoder(), dec = new TextDecoder();
@@ -18,6 +18,8 @@ async function open(key, box) {
   return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(box.iv) }, key, unb64(box.ct)));
 }
 
+// Khóa lấy từ một chuỗi dài ngẫu nhiên (token cũ), không dùng cho PIN.
+export const keyFromText = async text => new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(`oops-renew:${text}`)));
 export const newKey = () => crypto.getRandomValues(new Uint8Array(32));
 export async function wrapKey(K, pin) {
   const salt = crypto.getRandomValues(new Uint8Array(16));

@@ -1,4 +1,5 @@
-// Ai đang dùng máy, token, khóa. File keys.json nằm trong repo code (công khai nhưng đã mã hóa).
+// Ai đang dùng máy, token, mã PIN. Tất cả chỉ nằm trong máy này, không bao giờ đưa lên repo code công khai.
+// Gia hạn: token mới được khóa bằng token cũ rồi cất ở oops-data/renew.json (repo riêng tư), máy kia tự lấy về.
 import { CONFIG } from '../config/app.config.js';
 import { LS } from './storage.js';
 import * as C from './crypto.js';
@@ -7,35 +8,16 @@ import { LocalApi } from './local-api.js';
 
 export const session = { role: null, api: null, keys: null, K: null };
 const makeApi = token => (CONFIG.demo ? new LocalApi() : new GitHubApi(token));
+const RENEW = 'renew.json', DEVICES = 'devices.json';
 
-async function fetchKeys() {
-  if (CONFIG.demo) return LS.get('demo:keys');
-  try {
-    const r = await fetch(`config/keys.json?t=${Date.now()}`, { cache: 'no-store' });
-    return r.ok ? await r.json() : null;
-  } catch { return null; }
-}
+export function loadKeys() { return (session.keys = LS.get('keys')); }
+function saveKeys(keys) { LS.set('keys', keys); session.keys = keys; }
 
-// Lấy keys mới nhất giữa bản trong máy và bản trên web.
-export async function loadKeys() {
-  const cached = LS.get('keys');
-  const remote = await fetchKeys();
-  let keys = cached;
-  if (remote && (!cached || (remote.updated || '') > (cached.updated || ''))) keys = remote;
-  if (keys) LS.set('keys', keys);
-  session.keys = keys;
-  return keys;
-}
-
-async function saveKeys(api, keys) {
-  keys.updated = new Date().toISOString();
-  if (CONFIG.demo) LS.set('demo:keys', keys);
-  else {
-    const cur = await api.get('config/keys.json', CONFIG.codeRepo);
-    await api.put('config/keys.json', keys, cur?.sha, 'Oops: cập nhật khóa', CONFIG.codeRepo);
-  }
-  LS.set('keys', keys);
-  session.keys = keys;
+// Ghi thử 1 file: vừa chắc token có quyền ghi, vừa lưu lại để máy kia dùng.
+async function write(api, path, change) {
+  const cur = await api.get(path);
+  try { await api.put(path, change(cur?.data || {}), cur?.sha, 'Oops: kết nối máy'); }
+  catch (e) { throw e.auth || e.status === 404 ? new Error(`Token chưa có quyền ghi vào ${CONFIG.dataRepo}. Chọn Contents: Read and write.`) : e; }
 }
 
 export const tokenDaysLeft = () => (session.keys?.expires ? Math.ceil((new Date(session.keys.expires) - new Date()) / 86400000) : null);
@@ -71,68 +53,60 @@ export async function resume() {
   return true;
 }
 
-function checkPins(a, b) {
-  const re = new RegExp(`^\\d{${CONFIG.pinLength}}$`);
-  if (!re.test(a) || !re.test(b)) throw new Error(`Mã PIN phải gồm ${CONFIG.pinLength} số`);
-  if (a === b) throw new Error('Hai người phải dùng hai mã PIN khác nhau');
-}
-
-// Lần đầu: dán token, đặt PIN cho cả hai.
-export async function setup({ token, pinChong, pinVo, expires }) {
-  checkPins(pinChong, pinVo);
+// Cài đặt trên từng máy, cũng dùng khi quên PIN. pins: { chong: '…' } hoặc { vo: '…' } (dữ liệu mẫu có cả hai).
+export async function setup({ token, pins, expires }) {
+  const roles = Object.keys(pins);
+  for (const r of roles) if (!new RegExp(`^\\d{${CONFIG.pinLength}}$`).test(pins[r])) throw new Error(`Mã PIN phải gồm ${CONFIG.pinLength} số`);
   const api = makeApi(token);
   await api.verify();
-  const K = C.newKey();
-  const keys = {
-    v: 1, expires,
-    users: { chong: await C.wrapKey(K, pinChong), vo: await C.wrapKey(K, pinVo) },
-    token: await C.sealToken(K, token),
-  };
-  const cur = await api.get('secret.json');
-  await api.put('secret.json', { k: C.b64(K) }, cur?.sha, 'Oops: khởi tạo');
-  await saveKeys(api, keys);
-  await unlock(pinChong);
+  await write(api, DEVICES, d => ({ ...d, [roles[0]]: new Date().toISOString() }));
+  const K = C.newKey(), users = {};
+  for (const r of roles) users[r] = await C.wrapKey(K, pins[r]);
+  saveKeys({ v: 2, expires, users, token: await C.sealToken(K, token) });
+  await unlock(pins[roles[0]]);
 }
 
-// Gia hạn: dán token mới trên 1 máy, máy kia tự nhận vì cùng khóa K.
+// Dán token mới trên 1 máy. Bản khóa bằng token cũ được cất cho máy kia.
 export async function renewToken(token, expires) {
+  const old = await C.openToken(session.K, session.keys.token);
   const api = makeApi(token);
   await api.verify();
-  const keys = structuredClone(session.keys);
-  keys.token = await C.sealToken(session.K, token);
-  keys.expires = expires;
-  await saveKeys(api, keys);
+  if (token !== old) {
+    const box = await C.sealToken(await C.keyFromText(old), token);
+    await write(api, RENEW, () => ({ expires, box }));
+  }
+  saveKeys({ ...session.keys, expires, token: await C.sealToken(session.K, token) });
   session.api = api;
 }
 
+// Máy kia đã gia hạn? Mở được bằng token đang dùng thì chuyển sang token mới. Trả true nếu vừa đổi.
+let checked = 0;
+export async function adoptRenewed({ force = false } = {}) {
+  if (!session.K || (!force && Date.now() - checked < 3600000)) return false;
+  checked = Date.now();
+  try {
+    const got = await session.api.get(RENEW);
+    if (!got) return false;
+    const old = await C.openToken(session.K, session.keys.token);
+    const token = await C.openToken(await C.keyFromText(old), got.data.box); // không phải nối tiếp token này thì lỗi
+    const api = makeApi(token);
+    await api.verify();
+    saveKeys({ ...session.keys, expires: got.data.expires, token: await C.sealToken(session.K, token) });
+    session.api = api;
+    return true;
+  } catch { return false; }
+}
+
 export async function changePin(oldPin, newPin) {
-  const role = session.role;
-  const other = role === 'chong' ? 'vo' : 'chong';
-  if (!(await C.unwrapKey(session.keys.users[role], oldPin))) throw new Error('Mã PIN cũ không đúng');
-  if (await C.unwrapKey(session.keys.users[other], newPin)) throw new Error('Mã này trùng với người kia, chọn mã khác');
-  const keys = structuredClone(session.keys);
-  keys.users[role] = await C.wrapKey(session.K, newPin);
-  await saveKeys(session.api, keys);
+  const role = session.role, users = session.keys.users, other = users[role === 'chong' ? 'vo' : 'chong'];
+  if (!(await C.unwrapKey(users[role], oldPin))) throw new Error('Mã PIN cũ không đúng');
+  if (other && (await C.unwrapKey(other, newPin))) throw new Error('Mã này trùng với người kia, chọn mã khác');
+  saveKeys({ ...session.keys, users: { ...users, [role]: await C.wrapKey(session.K, newPin) } });
   LS.set('device', { role, pin: newPin });
 }
 
-// Quên PIN: dán lại token. Khóa K được đọc từ repo dữ liệu riêng tư.
-export async function resetPin({ token, role, newPin }) {
-  const api = makeApi(token);
-  await api.verify();
-  const secret = await api.get('secret.json');
-  if (!secret) throw new Error('Chưa khởi tạo Oops. Làm bước cài đặt đầu tiên.');
-  const K = C.unb64(secret.data.k);
-  const other = role === 'chong' ? 'vo' : 'chong';
-  if (session.keys.users[other] && (await C.unwrapKey(session.keys.users[other], newPin))) throw new Error('Mã này trùng với người kia, chọn mã khác');
-  const keys = structuredClone(session.keys);
-  keys.users[role] = await C.wrapKey(K, newPin);
-  keys.token = await C.sealToken(K, token);
-  await saveKeys(api, keys);
-  await unlock(newPin);
-}
-
+// Thoát: xóa cả token khỏi máy. Dùng thử thì giữ lại để đổi vai bằng mã PIN mẫu.
 export function logout() {
-  for (const k of ['device', 'cache', 'pinfail', 'lastCat', 'ui']) LS.del(k);
+  for (const k of ['device', 'cache', 'pinfail', 'lastCat', 'ui', ...(CONFIG.demo ? [] : ['keys'])]) LS.del(k);
   Object.assign(session, { role: null, api: null, K: null });
 }

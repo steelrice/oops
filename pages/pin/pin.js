@@ -29,7 +29,7 @@ export class PinPage extends Page {
       content: `<div class="pin-top">
         <div class="logo glass"><oops-icon name="cash" size="lg"></oops-icon></div>
         <h2 class="pin-title">Nhập mã PIN</h2>
-        <p class="lead center">Mỗi người một mã. Chỉ nhập một lần trên máy này.</p>
+        <p class="lead center">Mã bạn đã đặt cho máy này.</p>
         <oops-pin-dots class="mt-8" length="${CONFIG.pinLength}" filled="${s.buf.length}"${s.error ? ' error' : ''}></oops-pin-dots>
         <p class="pin-msg" role="alert">${s.busy ? 'Đang kiểm tra…' : msg || ''}</p></div>`,
       footer: `<oops-keypad mode="pin"${locked ? ' hidden' : ''}></oops-keypad><div class="center mt-2"><a class="btn-link-a" href="#/reset-pin">Quên mã? Dán lại token</a></div>`,

@@ -387,9 +387,9 @@ Khi "Thêm vào màn hình chính", app chạy toàn màn hình không có thanh
 - App tên **Oops**, tiền tố chung **`oops-`**: `<oops-button>`, `<oops-keypad>`. Biến CSS riêng của component cũng dùng `--oops-*`, khóa localStorage dùng `oops:*`.
 
 ## Phạm vi bản 1 (đã chốt 05/12/2026)
-1. **Token hết hạn:** báo trước 14 ngày ở màn chính + Cài đặt; dán token mới trên 1 máy, máy kia tự nhận.
+1. **Token hết hạn:** báo trước 14 ngày ở màn chính + Cài đặt; dán token mới trên 1 máy, máy kia tự nhận nếu mở app trước khi token cũ hết hạn.
 2. **Cài vào màn hình chính trước:** màn đầu tiên trong Safari chỉ hướng dẫn "Chia sẻ → Thêm vào màn hình chính". Chỉ cho nhập PIN khi chạy từ màn hình chính (`display-mode: standalone`).
-3. **Mất / đổi máy:** đổi token trên GitHub là máy cũ hết quyền; máy mới chỉ cần nhập PIN.
+3. **Mất / đổi máy:** đổi token trên GitHub là máy cũ hết quyền; máy mới dán token mới và đặt PIN.
 4. **Đổi PIN** trong Cài đặt (cần PIN cũ). Quên PIN → dán lại token để đặt PIN mới.
 5. **Khoản lặp lại hằng tháng:** đặt tên, nhóm, số tiền, ngày. Đầu tháng tự thêm vào "Chưa đưa", có nhãn "Tự thêm", sửa số tiền như khoản thường.
 

@@ -11,7 +11,7 @@ export class InstallPage extends Page {
       <div class="install-steps">
         <div class="stp"><span class="stp-k">1</span><span>Bấm <span class="ios-ico"><oops-icon name="share" size="sm"></oops-icon></span> Chia sẻ<small>ở thanh dưới của Safari</small></span></div>
         <div class="stp"><span class="stp-k">2</span><span>Chọn <b class="t-strong">Thêm vào MH chính</b><small>kéo xuống nếu chưa thấy</small></span></div>
-        <div class="stp"><span class="stp-k">3</span><span>Mở Oops từ icon mới<small>rồi nhập mã PIN của bạn</small></span></div>
+        <div class="stp"><span class="stp-k">3</span><span>Mở Oops từ icon mới<small>rồi dán token và đặt mã PIN</small></span></div>
       </div>
       <p class="install-arrow">Nút Chia sẻ ở dưới cùng<oops-icon name="down"></oops-icon></p>`;
     return pageLayout({ cls: 'install-page', content });

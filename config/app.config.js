@@ -1,4 +1,4 @@
-// Cấu hình chung. Trên GitHub Pages, owner và repo code tự đọc từ địa chỉ web.
+// Cấu hình chung. Trên GitHub Pages, tên GitHub tự đọc từ địa chỉ web.
 const params = new URLSearchParams(location.search);
 const onPages = location.hostname.endsWith('.github.io');
 const owner = onPages ? location.hostname.split('.')[0] : 'YOUR_GITHUB_USERNAME';
@@ -7,7 +7,6 @@ export const CONFIG = {
   appName: 'Oops',
   version: '1.0.0',
   owner,
-  codeRepo: onPages ? (location.pathname.split('/')[1] || `${owner}.github.io`) : 'oops',
   dataRepo: 'oops-data',
   // Chạy ở máy (localhost) hoặc có ?demo thì dùng dữ liệu lưu trong trình duyệt, không gọi GitHub
   demo: !onPages || params.has('demo'),

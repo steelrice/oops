@@ -5,7 +5,7 @@ import { todayISO } from './core/format.js';
 import { CONFIG } from './config/app.config.js';
 import { Shell } from './layouts/app-shell.js';
 import { route, resolve, go } from './core/router.js';
-import { session, loadKeys, resume } from './core/session.js';
+import { session, loadKeys, resume, adoptRenewed } from './core/session.js';
 import { store } from './core/store.js';
 
 import { HomePage } from './pages/home/home.js';
@@ -91,6 +91,7 @@ function startSync() {
   let day = todayISO();
   const tick = async () => {
     if (day !== todayISO()) { day = todayISO(); store.changed(); } // qua ngày/tháng mới khi app vẫn mở: vẽ lại để hiện câu hỏi đầu tháng
+    await adoptRenewed(); // máy kia đã gia hạn token thì lấy về
     await store.refresh(); runRecurring();
   };
   tick();
@@ -107,7 +108,7 @@ async function boot() {
     const sprite = await fetch('assets/sprite.svg').then(r => r.text());
     document.body.insertAdjacentHTML('afterbegin', sprite);
   } catch { /* offline lần đầu */ }
-  await loadKeys();
+  loadKeys();
   if (await resume()) startSync();
   addEventListener('hashchange', onRoute);
   onRoute();
