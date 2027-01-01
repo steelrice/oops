@@ -1,0 +1,6 @@
+oops-nav-bar { display: block; }
+.nav { position: fixed; left: 50%; transform: translateX(-50%); width: calc(min(100%, var(--screen-max)) - 2 * var(--space-5)); bottom: calc(var(--space-6) + var(--safe-bottom)); display: flex; gap: var(--space-3); align-items: center; z-index: var(--z-nav); }
+.nav-bar { flex: 1; height: var(--size-nav); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: space-around; padding: 0 var(--space-1); }
+/* Icon trên, chữ dưới để tab nào cũng có tên và vẫn vừa máy 375px */
+.nav-tab { white-space: nowrap; flex: 1 1 0; min-width: 0; height: calc(var(--size-nav) - var(--space-2)); border-radius: var(--radius-full); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--color-ink-2); font-size: var(--text-label); font-weight: var(--weight-medium); transition: background var(--dur-base) var(--ease); }
+.nav-tab.is-active { background: rgba(255,255,255,.85); color: var(--color-ink); }

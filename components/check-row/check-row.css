@@ -1,0 +1,9 @@
+oops-check-row { display: block; }
+.crow { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 56px; text-align: left; border-bottom: .5px solid var(--color-line); }
+oops-check-row:last-child .crow { border-bottom: 0; }
+.cb { width: 24px; height: 24px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; border: 1.4px solid rgba(11,29,30,.22); transition: background var(--dur-fast); }
+.cb.on { background: var(--color-aqua-strong); border-color: var(--color-aqua-strong); }
+.cb .icon { color: #fff; stroke-width: 2.4; width: 14px; height: 14px; }
+.crow-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.crow-sub { font-size: var(--text-caption); color: var(--color-ink-3); }
+.crow.is-off .crow-main, .crow.is-off .amount { color: var(--color-ink-4); }

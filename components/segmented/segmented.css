@@ -1,0 +1,4 @@
+oops-segmented { display: block; }
+.seg { display: flex; padding: 3px; border-radius: var(--radius-full); background: rgba(11,29,30,.05); }
+.seg button { flex: 1; height: 34px; border-radius: var(--radius-full); font-size: var(--text-caption); color: var(--color-ink-2); white-space: nowrap; transition: background var(--dur-base) var(--ease); }
+.seg button.on { background: #fff; color: var(--color-ink); font-weight: var(--weight-medium); box-shadow: 0 2px 8px rgba(11,29,30,.08); }

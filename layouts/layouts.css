@@ -1,0 +1,22 @@
+/* Tầng 3: khung trang và sheet */
+.page { width: 100%; max-width: var(--screen-max); margin: 0 auto; min-height: 100dvh; padding: var(--screen-top) var(--screen-x) var(--space-10); display: flex; flex-direction: column; }
+.page.with-nav { padding-bottom: var(--nav-space); }
+.page-content { flex: 1; display: flex; flex-direction: column; }
+.page-footer { flex: none; padding-top: var(--space-4); }
+
+.sheet-wrap { position: fixed; inset: 0; z-index: var(--z-sheet); display: flex; flex-direction: column; justify-content: flex-end; }
+.sheet-scrim { position: absolute; inset: 0; background: var(--color-scrim); animation: fade-in var(--dur-sheet) var(--ease); }
+.sheet { position: relative; width: 100%; max-width: var(--screen-max); margin: 0 auto; background: var(--color-surface); border-radius: 32px 32px 0 0; max-height: calc(100dvh - var(--safe-top) - var(--space-6)); display: flex; flex-direction: column; box-shadow: var(--shadow-sheet); animation: sheet-up var(--dur-sheet) var(--ease); overflow: hidden; }
+.sheet.is-full { height: 100dvh; max-height: none; border-radius: 0; background: var(--color-bg); max-width: none; }
+.sheet.is-full::before { content: ''; position: absolute; left: 50%; top: -220px; transform: translateX(-50%); width: 150vw; max-width: 760px; height: 440px; border-radius: 50%; background: radial-gradient(closest-side, rgba(133,206,209,.6), rgba(133,206,209,.2) 60%, transparent); pointer-events: none; }
+.sheet-grab { width: 36px; height: 5px; border-radius: 3px; background: rgba(11,29,30,.15); margin: var(--space-3) auto var(--space-1); flex: none; }
+.sheet-body { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
+.sheet-body > div { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.sheet-page { flex: 1; min-height: 0; width: 100%; max-width: var(--screen-max); margin: 0 auto; display: flex; flex-direction: column; padding: var(--space-2) var(--screen-x) calc(var(--space-6) + var(--safe-bottom)); }
+.sheet.is-full .sheet-page { padding-top: var(--screen-top); }
+.sheet-content { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; margin-inline: calc(-1 * var(--screen-x)); padding-inline: var(--screen-x); -webkit-overflow-scrolling: touch; }
+.sheet-wrap.is-leaving .sheet { transform: translateY(100%); transition: transform 240ms var(--ease); }
+.sheet-wrap.is-leaving .sheet-scrim { opacity: 0; transition: opacity 240ms; }
+body.has-sheet { overflow: hidden; }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+@keyframes fade-in { from { opacity: 0; } }

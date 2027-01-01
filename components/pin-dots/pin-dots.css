@@ -1,0 +1,8 @@
+oops-pin-dots { display: block; }
+.pdots { display: flex; gap: var(--space-4); justify-content: center; }
+.pdots i { width: var(--size-dot); height: var(--size-dot); border-radius: 50%; border: 1.2px solid rgba(11,29,30,.28); transition: background var(--dur-fast); }
+.pdots i.f { background: var(--color-ink); border-color: var(--color-ink); }
+.pdots.is-error i { border-color: var(--color-coral); }
+.pdots.is-error i.f { background: var(--color-coral); }
+.pdots.is-error { animation: shake .4s; }
+@keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }

@@ -1,0 +1,8 @@
+oops-banner { display: block; margin: var(--space-3) 0; }
+.banner { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); font-size: var(--text-caption); line-height: 1.4; }
+.banner-text { flex: 1; }
+.banner-warn { background: var(--color-coral-soft); color: #8f4632; }
+.banner-warn .icon { color: var(--color-coral); }
+.banner-info { background: var(--color-aqua-soft); color: var(--color-ink); }
+.banner-info .icon { color: var(--color-aqua-strong); }
+.banner-act { font-weight: var(--weight-medium); color: var(--color-ink); white-space: nowrap; min-height: 32px; }

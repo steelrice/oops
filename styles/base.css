@@ -1,0 +1,20 @@
+/* Tầng 1: reset + nền. Không style component ở đây. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: var(--font); font-size: var(--text-body); line-height: 1.4;
+  background: var(--color-bg); color: var(--color-ink);
+  -webkit-font-smoothing: antialiased; min-height: 100dvh; overscroll-behavior-y: none;
+}
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+input, textarea, select { font-family: inherit; font-size: var(--text-field); color: inherit; }
+a { color: inherit; text-decoration: none; }
+[hidden] { display: none !important; }
+
+.aura {
+  position: fixed; left: 50%; top: -220px; transform: translateX(-50%);
+  width: 150vw; max-width: 760px; height: 440px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(133,206,209,.75), rgba(133,206,209,.25) 60%, transparent);
+  pointer-events: none; z-index: 0;
+}
+#app { position: relative; z-index: 1; }

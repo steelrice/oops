@@ -1,0 +1,8 @@
+oops-keypad { display: block; }
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); }
+.key { height: var(--key-h); display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: var(--weight-light); border-radius: var(--radius-md); user-select: none; -webkit-user-select: none; }
+.key:active, .key.is-pressed { background: rgba(11,29,30,.06); }
+.keypad-pin { grid-template-columns: repeat(3, var(--size-key-pin)); gap: var(--space-4) var(--space-6); justify-content: center; }
+.keypad-pin .key { width: var(--size-key-pin); height: var(--size-key-pin); border-radius: 50%; font-size: 30px; background: rgba(255,255,255,.6); box-shadow: inset 0 0 0 .5px rgba(255,255,255,.9), 0 4px 14px rgba(11,29,30,.06); }
+.keypad-pin .key-fn { background: none; box-shadow: none; }
+@media (max-height: 700px) { .keypad-pin { --size-key-pin: 64px; gap: var(--space-3) var(--space-6); } }

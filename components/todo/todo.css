@@ -1,0 +1,23 @@
+oops-todo { display: block; }
+.todo { display: flex; align-items: center; gap: var(--space-3); min-height: 48px; border-bottom: .5px solid var(--color-line); }
+oops-todo:last-child .todo { border-bottom: 0; }
+.todo-cb { width: 22px; height: 22px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; border: 1.4px solid rgba(11,29,30,.25); transition: background var(--dur-fast), border-color var(--dur-fast); }
+.todo-cb::after { content: ""; position: absolute; inset: -11px; } /* vùng chạm 44px */
+.todo-cb { position: relative; }
+.todo-cb.on { background: var(--color-aqua-strong); border-color: var(--color-aqua-strong); }
+.todo-cb .icon { color: #fff; stroke-width: 2.6; width: 13px; height: 13px; }
+.todo-text, .todo-input { flex: 1; min-width: 0; font-size: var(--text-body); color: var(--color-ink); }
+.todo-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.todo-input { font-size: var(--text-field); border: 0; background: transparent; padding: var(--space-2) 0; outline: none; }
+.todo-price { font-size: var(--text-caption); color: var(--color-aqua-strong); white-space: nowrap; }
+.todo-who { width: 20px; height: 20px; border-radius: 50%; flex: none; display: inline-flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: var(--weight-medium); background: var(--color-aqua-soft); color: var(--color-aqua-strong); }
+.todo.is-done .todo-text, .todo.is-done .todo-input { color: var(--color-ink-3); text-decoration: line-through; }
+.todo.is-done .todo-price { color: var(--color-ink-4); }
+/* Thẻ màn chính: gọn, chữ nhỏ hơn danh sách tiền một bậc */
+.todo.is-compact { min-height: 34px; gap: var(--space-2); border-bottom: 0; }
+.todo.is-compact .todo-cb { width: 18px; height: 18px; }
+.todo.is-compact .todo-cb .icon { width: 11px; height: 11px; }
+.todo.is-compact .todo-text { font-size: var(--text-caption); }
+/* Vừa tích: giữ dấu tích, khóa, mờ dần trước khi mục chuyển đi */
+.todo.is-pending { pointer-events: none; animation: todo-out .7s ease-in forwards; }
+@keyframes todo-out { 0%, 45% { opacity: 1; } 100% { opacity: .35; } }

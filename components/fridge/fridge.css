@@ -1,0 +1,25 @@
+oops-fridge { display: block; }
+.fridge { position: relative; }
+/* 230px = tiêu đề + menu: máy thấp (iPhone SE) thì thu tủ lại để thấy trọn, không bị menu che */
+.fridge > svg { display: block; width: 100%; max-height: calc(100dvh - 230px - var(--safe-top) - var(--safe-bottom)); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.fz { cursor: pointer; color: var(--color-aqua-strong); outline: none; }
+.fz-bg { opacity: 0; transition: opacity var(--dur-fast); }
+@media (hover: hover) { .fz:hover .fz-bg { opacity: .1; } }
+.fz:focus-visible .fz-bg { opacity: .2; }
+.fz.is-target .fz-bg { opacity: .28; }
+.fi { cursor: grab; touch-action: none; outline: none; transition: opacity var(--dur-fast); }
+.fi:focus-visible { filter: drop-shadow(0 0 3px var(--color-aqua-strong)); }
+.fi.is-dim { opacity: .35; }
+.fi-old { fill: var(--color-coral); stroke: #fff; stroke-width: 1.5; }
+/* Bảng tên món: nền mực, chữ sáng (giống toast) */
+.ftip { position: absolute; z-index: 2; background: var(--color-ink); color: #fff; border-radius: var(--radius-md); padding: var(--space-2) var(--space-3); white-space: nowrap; font-size: var(--text-body); pointer-events: none; }
+.ftip b { font-weight: var(--weight-medium); }
+.ftip.is-pinned { pointer-events: auto; }
+.ftip-age { font-size: var(--text-caption); color: var(--chart-4); }
+.ftip-age.is-old { color: #F6B8A6; }
+.ftip-acts { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
+.ftip-acts button { min-height: var(--size-control); padding: 0 var(--space-3); border-radius: var(--radius-sm); background: rgba(255,255,255,.14); color: #fff; font-size: var(--text-caption); font-weight: var(--weight-medium); }
+.fghost { position: fixed; z-index: var(--z-toast); pointer-events: none; transform: translate(-50%, -75%); display: flex; flex-direction: column; align-items: center; }
+.fghost svg { width: 48px; height: 48px; }
+.fghost span { background: var(--color-ink); color: #fff; font-size: var(--text-caption); border-radius: var(--radius-sm); padding: 2px var(--space-2); white-space: nowrap; }
+.fghost span:empty { display: none; }

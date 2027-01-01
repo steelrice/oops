@@ -1,0 +1,16 @@
+oops-calendar { display: block; }
+.cal-h, .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-h span { text-align: center; font-size: var(--text-label); color: var(--color-ink-3); padding: var(--space-2) 0; }
+.cal-d { aspect-ratio: 1 / 1.1; border-radius: var(--radius-sm); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: var(--text-caption); gap: 1px; }
+.cal-d small { font-size: 10.5px; letter-spacing: -.2px; white-space: nowrap; color: var(--color-ink-2); }
+.cal-d.is-today span { color: var(--color-aqua-strong); font-weight: var(--weight-medium); }
+.cal-d { transition: transform var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease); }
+/* Ngày đang chọn: ô kính trắng nổi lên, viền Aqua phát sáng. Chữ đậm, dễ đọc, không lẫn với ô tô màu */
+.cal-d.is-sel {
+  background: rgba(255,255,255,.92) !important;
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 0 0 2px var(--color-aqua-strong), 0 0 0 6px rgba(133,206,209,.35), 0 12px 24px rgba(42,140,144,.28);
+  z-index: 1;
+}
+.cal-d.is-sel span { color: var(--color-ink); font-weight: var(--weight-medium); font-size: var(--text-body); }
+.cal-d.is-sel small { color: var(--color-aqua-strong); font-weight: var(--weight-medium); }

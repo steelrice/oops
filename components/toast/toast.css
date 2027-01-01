@@ -1,0 +1,13 @@
+oops-toast { position: fixed; left: 50%; transform: translateX(-50%); width: calc(min(100%, var(--screen-max)) - 2 * var(--space-5)); bottom: calc(var(--size-nav) + var(--space-6) + var(--space-3) + var(--safe-bottom)); z-index: var(--z-toast); animation: toast-in var(--dur-base) var(--ease); }
+oops-toast.is-leaving { opacity: 0; transition: opacity var(--dur-base); }
+.toast { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--color-ink); color: #fff; font-size: var(--text-caption); box-shadow: 0 10px 30px rgba(11,29,30,.25); }
+.toast .icon { color: var(--color-aqua); }
+.toast-text { flex: 1; }
+.toast-act { color: var(--color-aqua); font-weight: var(--weight-medium); white-space: nowrap; min-height: 32px; }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 12px); } }
+body.has-sheet oops-toast { bottom: auto; top: calc(var(--safe-top) + var(--space-3)); }
+.toast-text { flex: 1; min-width: 0; }
+.toast-acts { display: flex; gap: var(--space-4); flex: none; }
+/* Nhiều nút: chữ 1 dòng trên, nút xuống dòng dưới căn phải */
+.toast.is-stacked { flex-wrap: wrap; row-gap: var(--space-1); }
+.toast.is-stacked .toast-acts { width: 100%; justify-content: flex-end; }

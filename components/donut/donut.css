@@ -1,0 +1,8 @@
+oops-donut { display: flex; justify-content: center; }
+/* Vòng màu vẽ ở ::before và khoét lỗ bằng mask → giữa trong suốt, đặt trên nền nào cũng hợp */
+.donut { position: relative; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.donut::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--ring);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 71.5%, #000 72%); mask: radial-gradient(circle closest-side, transparent 71.5%, #000 72%);
+  filter: drop-shadow(0 10px 18px rgba(42,140,144,.18)); }
+.donut-hole { position: relative; width: 72%; height: 72%; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.donut-hole .amount { font-size: 22px; }

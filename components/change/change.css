@@ -1,0 +1,6 @@
+oops-change { display: inline-flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; justify-content: inherit; }
+.chg { display: inline-flex; align-items: center; height: 22px; padding: 0 var(--space-2); border-radius: 11px; font-size: var(--text-caption); font-weight: var(--weight-medium); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chg-up   { background: var(--color-coral-soft); color: var(--color-coral); }
+.chg-down { background: var(--color-aqua-soft); color: var(--color-aqua-strong); }
+.chg-flat { background: rgba(11,29,30,.06); color: var(--color-ink-2); }
+.chg-note { font-size: var(--text-caption); color: var(--color-ink-3); white-space: nowrap; }

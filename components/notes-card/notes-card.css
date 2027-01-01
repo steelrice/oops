@@ -1,0 +1,8 @@
+oops-notes-card { display: block; margin-top: var(--space-4); }
+.ncard { display: flex; flex-direction: column; padding: var(--space-3) var(--space-4) var(--space-2); border-radius: var(--radius-lg); background: rgba(255,255,255,.72); box-shadow: 0 0 0 .5px rgba(11,29,30,.08), 0 8px 24px rgba(11,29,30,.04); }
+.ncard-head { display: flex; justify-content: space-between; align-items: center; min-height: 28px; }
+.ncard-open { display: inline-flex; align-items: center; gap: 2px; font-size: var(--text-caption); color: var(--color-aqua-strong); }
+.ncard-more { font-size: var(--text-label); color: var(--color-ink-3); padding: var(--space-2) 0 var(--space-2) calc(18px + var(--space-2)); }
+.ncard.is-finished { flex-direction: row; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); color: var(--color-aqua-strong); font-size: var(--text-caption); }
+.ncard-done-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ncard-undo { color: var(--color-aqua-strong); font-weight: var(--weight-medium); min-height: 32px; }

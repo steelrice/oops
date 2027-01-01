@@ -1,0 +1,20 @@
+oops-month-summary { display: block; margin-top: var(--space-6); }
+.msum { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-lg); background: rgba(255,255,255,.72); box-shadow: 0 0 0 .5px rgba(11,29,30,.08), 0 8px 24px rgba(11,29,30,.04); }
+.msum:active { transform: scale(.99); }
+.msum-head { display: flex; justify-content: space-between; align-items: center; }
+.msum-more { display: inline-flex; align-items: center; gap: 2px; font-size: var(--text-caption); color: var(--color-aqua-strong); }
+.msum-bar { display: flex; gap: 3px; height: 10px; border-radius: 5px; overflow: hidden; }
+.msum-bar span { min-width: 4px; }
+.msum-legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-size: var(--text-caption); color: var(--color-ink-2); }
+.msum-item { display: inline-flex; align-items: center; gap: 6px; }
+.msum-item i { width: 8px; height: 8px; border-radius: 50%; }
+.msum-item b { font-weight: var(--weight-medium); color: var(--color-ink); }
+.msum-spent { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-3); font-size: var(--text-caption); color: var(--color-ink-3); }
+.msum-spent b { font-weight: var(--weight-medium); color: var(--color-ink-2); }
+.msum-left { background: rgba(11,29,30,.07); }
+.msum-cols { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-3); }
+.msum-col { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); min-width: 0; }
+.msum-col-spent { align-items: flex-end; padding-bottom: 5px; }
+.msum-label { font-size: var(--text-caption); color: var(--color-ink-3); }
+.msum-enter { display: inline-flex; align-items: center; gap: var(--space-1); height: 40px; padding: 0 var(--space-4) 0 var(--space-3); border-radius: 20px; background: var(--color-aqua-soft); color: var(--color-aqua-strong); font-size: var(--text-body); font-weight: var(--weight-medium); white-space: nowrap; }
+.msum-change { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-caption); color: var(--color-ink-3); }

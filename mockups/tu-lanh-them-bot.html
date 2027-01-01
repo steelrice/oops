@@ -1,0 +1,104 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thêm bớt đồ tủ lạnh</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500&display=swap">
+<style>*{box-sizing:border-box}body{margin:0;padding:20px 16px;background:#E9EEEE;color:#0B1D1E;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:14px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;max-width:800px;margin:auto}h2{font-size:17px;font-weight:500;margin:0}p{font-size:13px;color:#4F6061;margin:2px 0 10px}b{font-weight:500}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}[hidden]{display:none!important}
+.ph{position:relative;background:#F7F9F9;border-radius:28px;padding:18px 16px;overflow:hidden}.top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.top b{font-size:22px}.cnt,.hint{color:#4F6061;font-size:13px}.hint{text-align:center;padding:12px 0 4px}
+.fw{position:relative}.fr{display:block;width:100%;user-select:none;-webkit-user-select:none}.zone{cursor:pointer}.zr{opacity:0;transition:opacity .15s}#A .zone:hover .zr{opacity:.1}.zone.on .zr{opacity:.28}#B .zone{cursor:default}
+.it{cursor:pointer;transition:opacity .15s}.it.dim{opacity:.35}#B .it,.tray .food{cursor:grab;touch-action:none}
+.tip{position:absolute;z-index:2;background:#12292A;color:#fff;border-radius:12px;padding:8px 12px;white-space:nowrap;pointer-events:none}.tip.pinned{pointer-events:auto}.tip small{font-size:12px;color:#BFD0D0}.tip small.old{color:#F5B66E}.acts{display:flex;gap:6px;margin-top:8px}.acts button{background:#2C4748;border-radius:10px;min-height:44px;padding:0 12px}
+.tray{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:14px}.food{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding:6px 2px;border-radius:12px;user-select:none;-webkit-user-select:none}.tray .food{background:#fff}.food svg{pointer-events:none}
+.scrim{position:absolute;inset:0;background:#0B1D1E55;z-index:3}.sheet{position:absolute;z-index:4;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:16px}.st{display:flex;justify-content:space-between;align-items:center;font-size:16px}.x{width:44px;height:44px}.foods{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.foods .food{font-size:12px;border:1.5px solid transparent}.foods .on{border-color:#2A8C90;background:#E6F3F3}
+.go{display:flex;gap:12px;margin-top:12px}.step{display:flex;align-items:center;background:#EEF3F3;border-radius:24px}.step button{width:44px;height:48px;font-size:20px}.step b{min-width:22px;text-align:center}.ok{flex:1;background:#12292A;color:#fff;border-radius:24px;min-height:48px;padding:0 10px}.ok:disabled{background:#D5DEDE;color:#4F6061}
+.toast{position:absolute;z-index:5;left:16px;right:16px;bottom:16px;background:#12292A;color:#fff;border-radius:16px;padding:4px 6px 4px 14px;display:flex;justify-content:space-between;align-items:center;font-size:13px}.toast button{color:#8FD6D8;min-height:44px;padding:0 10px;white-space:nowrap}
+.ghost{position:fixed;z-index:9;pointer-events:none;transform:translate(-50%,-70%);text-align:center}.ghost i{display:block;font-style:normal;font-size:12px;background:#12292A;color:#fff;border-radius:8px;padding:2px 8px;white-space:nowrap}.ghost i:empty{display:none}</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="meat" viewBox="0 0 32 32"><path d="M3 17C3 9 10 5 18 6s12 6 11 12-7 9-14 9S3 24 3 17z" fill="#D9594C"/><path d="M8 16c2-5 8-6 14-4" fill="none" stroke="#FFE3DC" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="19" r="3" fill="#FFE3DC"/></symbol>
+<symbol id="chicken" viewBox="0 0 32 32"><path d="M4 20c0-8 7-13 14-11 6 2 8 7 7 11-1 5-5 7-11 7S4 25 4 20z" fill="#E9B26A"/><path d="M15 21c1-5 6-6 9-3" fill="none" stroke="#B97A2C" stroke-width="2" stroke-linecap="round"/><path d="M23 11l5-5" stroke="#F7E7CF" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="mince" viewBox="0 0 32 32"><rect x="3" y="8" width="26" height="19" rx="4" fill="#C9D3D3"/><rect x="6" y="11" width="20" height="13" rx="3" fill="#E58A8A"/><path d="M9 15h5M17 14h6M10 20h6M19 19h4" stroke="#B94B55" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="shrimp" viewBox="0 0 32 32"><path d="M23 9C13 6 6 12 7 19c1 5 6 7 10 6" fill="none" stroke="#EF8B62" stroke-width="7" stroke-linecap="round"/><path d="M12 10l3 5M8 17l5 1" stroke="#C9603A" stroke-width="1.6"/><path d="M17 25l6-3v6z" fill="#EF8B62"/><circle cx="23" cy="8.500" r="1.300" fill="#40211A"/></symbol>
+<symbol id="ribs" viewBox="0 0 32 32"><path d="M8 4v24M16 4v24M24 4v24" stroke="#F0E2CC" stroke-width="4" stroke-linecap="round"/><rect x="3" y="9" width="26" height="14" rx="5" fill="#A9443A"/><path d="M12 11v10M20 11v10" stroke="#7F2D27" stroke-width="1.500"/></symbol>
+<symbol id="tub" viewBox="0 0 32 32"><path d="M6 11h20l-2 16H8z" fill="#CFC5EE"/><rect x="4" y="6" width="24" height="6" rx="2" fill="#8B7BC8"/></symbol>
+<symbol id="milk" viewBox="0 0 32 32"><path d="M8 11l4-7h8l4 7v18H8z" fill="#DCE9F5"/><path d="M8 11l4-7h8l4 7z" fill="#5B93C7"/><rect x="8" y="17" width="16" height="7" fill="#5B93C7"/></symbol>
+<symbol id="can" viewBox="0 0 32 32"><rect x="9" y="4" width="14" height="25" rx="3" fill="#C94A46"/><rect x="9" y="4" width="14" height="3" rx="1.500" fill="#B9C3C3"/><path d="M9 20l14-7v5l-14 7z" fill="#fff"/></symbol>
+<symbol id="wing" viewBox="0 0 32 32"><path d="M5 9c4-5 9-1 11 5 2-4 7-6 10-3s1 10-5 13-11 0-12-6C6 16 3 12 5 9z" fill="#E3A04E"/><path d="M16 14c0 3 1 5 3 6" stroke="#AE6C22" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="greens" viewBox="0 0 32 32"><path d="M16 29C6 24 2 14 7 6c6 3 9 11 9 23z" fill="#6FA548"/><path d="M16 29c10-5 14-15 9-23-6 3-9 11-9 23z" fill="#8FC163"/><path d="M16 29C11 20 12 9 16 3c4 6 5 17 0 26z" fill="#4F8734"/></symbol>
+<symbol id="carrot" viewBox="0 0 32 32"><path d="M22 10c4 4 1 7-3 10L5 28l7-15c3-5 6-7 10-3z" fill="#EC8A3C"/><path d="M22 10l1-7M22 10l7-2M22 10l6-6" stroke="#5E9A3C" stroke-width="2.500" stroke-linecap="round"/></symbol>
+<symbol id="egg" viewBox="0 0 32 32"><path d="M16 4c6 0 10 9 10 15a10 10 0 0 1-20 0C6 13 10 4 16 4z" fill="#EFD0A8"/></symbol>
+<symbol id="bottle" viewBox="0 0 32 32"><rect x="13" y="2" width="6" height="4" rx="1" fill="#2E78A8"/><path d="M13 7h6l3 5v17H10V12z" fill="#A9D3EA"/><rect x="10" y="16" width="12" height="6" fill="#2E78A8"/></symbol>
+</defs></svg>
+<main>
+<div><h2>A · Chạm</h2><p>Chạm ngăn để thêm. Chạm món để lấy ra.</p><div class="ph" id="A"></div></div>
+<div><h2>B · Kéo thả</h2><p>Kéo món vào tủ để thêm. Kéo ra ngoài tủ để bỏ.</p><div class="ph" id="B"></div></div>
+</main>
+<script>
+const Z={dt:['Ngăn đá, tầng trên',188,119,160,66,0],dd:['Ngăn đá, tầng dưới',188,214,160,78,0],kt:['Kệ trên',188,328,160,66,0],kg:['Kệ giữa',188,428,160,82,0],hr:['Hộc rau',188,567,160,74,0],c1:['Cánh đá, khay 1',404,108,120,62,-.09],c2:['Cánh đá, khay 2',404,190,120,56,-.09],k1:['Cánh mát, khay trên',404,358,120,66,-.04],k2:['Cánh mát, khay chai',404,578,120,72,.05]};
+const P=(p,f,s='')=>`<polygon points="${p}" fill="${f}" ${s}/>`,R=(x,y,w,h,r,f,s='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${s}/>`;
+const frame=()=>R(160,22,216,582,8,'#26302F')+R(174,36,188,190,3,'#EAF3FA')+P('174,36 362,36 350,46 186,46','#CFE1F0')+P('174,36 186,46 186,216 174,226','#DCE9F4')+P('362,36 350,46 350,216 362,226','#DCE9F4')
++R(174,242,188,344,3,'#FAFBFA')+P('174,242 362,242 350,252 186,252','#E6EAE9')+P('174,242 186,252 186,576 174,586','#EFF2F1')+P('362,242 350,252 350,576 362,586','#EFF2F1')
++R(176,120,184,5,1,'#9FC3DF')+R(176,329,184,5,1,'#B9CBCB')+R(176,429,184,5,1,'#B9CBCB')+R(180,484,176,92,5,'#E3F2EA','stroke="#8CC7AA" stroke-width="1.5"')
++R(178,604,16,9,2,'#26302F')+R(344,604,16,9,2,'#26302F')
++P('376,24 552,8 552,222 376,232','#26302F')+P('386,34 542,20 542,212 386,222','#F3F5F5')+P('376,244 552,236 552,620 376,606','#26302F')+P('386,254 542,247 542,608 386,596','#F3F5F5');
+const lip=()=>['c1','c2','k1','k2'].map(k=>{const [,x,y,w,,s]=Z[k],e=y+(w+8)*s;return P(`${x-4},${y-20} ${x+w+4},${e-20} ${x+w+4},${e+6} ${x-4},${y+6}`,'#DDEBEE','fill-opacity=".72" stroke="#8FA6A8"')}).join('');
+const use=(s,x,y,z)=>`<use href="#${s}" x="${x}" y="${y}" width="${z}" height="${z}"/>`;
+
+const F={meat:['Thịt','miếng'],chicken:['Gà','con'],mince:['Thịt bằm','hộp'],shrimp:['Tôm','hộp'],ribs:['Sườn','miếng'],wing:['Cánh gà','cái'],greens:['Rau cải','bó'],carrot:['Cà rốt','củ'],egg:['Trứng','quả'],milk:['Sữa','hộp'],can:['Nước ngọt','lon'],bottle:['Nước suối','chai'],tub:['Kem','hộp']};
+// món trong tủ: [loại, ngăn, số lượng, số ngày]
+const START=[['meat','dt',3,6],['chicken','dt',1,10],['mince','dd',2,3],['shrimp','dd',1,8],['ribs','dd',3,5],['tub','c1',2,20],['milk','kt',3,1],['can','kt',2,9],['wing','kg',6,4],['greens','hr',2,2],['carrot','hr',3,2],['egg','k1',6,3],['bottle','k2',3,9]];
+const FRIDGE=['kt','kg','hr'],isOld=d=>FRIDGE.includes(d[1])&&d[3]>=4&&!['can','bottle'].includes(d[0]);
+const ic=(s,z)=>`<svg width="${z}" height="${z}" style="width:${z}px;height:${z}px"><use href="#${s}"/></svg>`;
+function place(items,w,h){ // chọn cỡ hình lớn nhất vẫn vừa ngăn
+ for(let z=30;;z--){const cols=Math.floor(w/z),out=[];let x=0,r=0;
+  items.forEach(d=>{const n=d[2]*z;if(x>0&&x+Math.min(n,w)>w){x=0;r++}for(let i=0;i<d[2];i++){if(x+z>w+.5){x=0;r++}out.push([d,x,r]);x+=z}x+=8});
+  if((r+1)*(z+2)<=h||z<=12)return {z,out}}}
+class Fridge{
+ constructor(id,drag){this.el=document.getElementById(id);this.drag=drag;this.items=structuredClone(START);
+  this.el.innerHTML=`<div class="top"><b>Tủ lạnh</b><span class="cnt"></span></div><div class="fw"><svg class="fr" viewBox="156 2 400 622"></svg><div class="tip" hidden></div></div>${drag?'<div class="tray"></div>':'<div class="hint">Chạm vào chỗ trống trong ngăn để thêm đồ</div>'}<div class="toast" hidden></div><div class="scrim" hidden></div><div class="sheet" hidden></div>`;
+  this.q=s=>this.el.querySelector(s);this.svg=this.q('.fr');this.tip=this.q('.tip');this.draw();this.bind()}
+ draw(){let h=frame(),lips=lip();this.q('.cnt').textContent=new Set(this.items.map(d=>d[0])).size+' món';
+  for(const k in Z){const [,x,y,w,hh,s]=Z[k];h+=`<g class="zone" data-z="${k}">`+R(x-8,y-hh-2,w+16,hh+(s?14:2),8,'#2A8C90','class="zr"')+'</g>'}
+  h+=lips.replaceAll('<polygon','<polygon pointer-events="none"');
+  for(const k in Z){const [,x,y,w,hh,s]=Z[k],lift=s?16:0,{z,out}=place(this.items.filter(d=>d[1]===k),w,hh-lift+6);
+   out.forEach(([d,px,r])=>{const X=x+px,Y=y-lift-(z+2)*(r+1)+px*s;h+=`<g class="it" data-i="${this.items.indexOf(d)}">`+R(X,Y-1,z,z+2,4,'transparent')+use(d[0],X,Y,z)+(isOld(d)?`<circle cx="${X+z-4}" cy="${Y+4}" r="3.500" fill="#E08A2E" stroke="#fff"/>`:'')+'</g>'})}
+  this.svg.innerHTML=h;
+  if(this.drag)this.q('.tray').innerHTML=Object.keys(F).map(f=>`<div class="food" data-f="${f}">${ic(f,30)}<span>${F[f][0]}</span></div>`).join('')}
+ show(i,pinned){const d=this.items[i];if(!d)return this.hide();this.pin=pinned?i:null;
+  const gs=[...this.svg.querySelectorAll(`[data-i="${i}"]`)];this.svg.querySelectorAll('.it').forEach(g=>g.classList.toggle('dim',!gs.includes(g)));
+  const age=d[3]?`để ${d[3]} ngày`:'bỏ vào hôm nay';
+  this.tip.innerHTML=`<div><b>${F[d[0]][0]}</b> · ${d[2]} ${F[d[0]][1]}</div><small class="${isOld(d)?'old':''}">${age}${isOld(d)?', nên ăn sớm':''}</small>${pinned&&!this.drag?`<div class="acts"><button data-a="-">Lấy 1</button><button data-a="+">Thêm 1</button><button data-a="x">Hết</button></div>`:''}`;
+  this.tip.classList.toggle('pinned',!!pinned);this.tip.hidden=false;
+  const b=this.q('.fw').getBoundingClientRect(),r=gs.map(g=>g.getBoundingClientRect()),l=Math.min(...r.map(a=>a.left)),R2=Math.max(...r.map(a=>a.right)),t=Math.min(...r.map(a=>a.top)),bt=Math.max(...r.map(a=>a.bottom));
+  const w=this.tip.offsetWidth,H=this.tip.offsetHeight;this.tip.style.left=Math.max(0,Math.min(b.width-w,(l+R2)/2-b.left-w/2))+'px';
+  const up=t-b.top-H-6;this.tip.style.top=(up>=0?up:bt-b.top+6)+'px'}
+ hide(){this.pin=null;this.tip.hidden=true;this.svg.querySelectorAll('.dim').forEach(g=>g.classList.remove('dim'))}
+ save(text,fn){const old=structuredClone(this.items);fn();this.items=this.items.filter(d=>d[2]>0);this.draw();
+  const t=this.q('.toast');t.innerHTML=`<span>${text}</span><button>Hoàn tác</button>`;t.hidden=false;clearTimeout(this.tm);this.tm=setTimeout(()=>t.hidden=true,4000);
+  t.querySelector('button').onclick=()=>{this.items=old;this.draw();this.hide();t.hidden=true}}
+ add(f,k,n){this.save(`Đã thêm ${n} ${F[f][1]} ${F[f][0].toLowerCase()}`,()=>{const d=this.items.find(d=>d[0]===f&&d[1]===k);d?d[2]+=n:this.items.push([f,k,n,0])})}
+ take(i,n){const d=this.items[i],left=d[2]-n,nm=F[d[0]][0].toLowerCase(),u=F[d[0]][1];this.save(left?`Đã lấy ${n} ${u} ${nm}, còn ${left}`:`Đã hết ${nm}`,()=>d[2]=left)}
+ sheet(k){let f=null,n=1;const s=this.q('.sheet'),sc=this.q('.scrim');s.hidden=sc.hidden=false;const close=()=>s.hidden=sc.hidden=true;sc.onclick=close;
+  const r=()=>{s.innerHTML=`<div class="st"><b>Thêm vào ${Z[k][0].toLowerCase()}</b><button class="x" aria-label="Đóng">✕</button></div><div class="foods">${Object.keys(F).map(x=>`<button class="food${x===f?' on':''}" data-f="${x}">${ic(x,32)}<span>${F[x][0]}</span></button>`).join('')}</div><div class="go"><div class="step"><button data-n="-1" aria-label="Bớt">−</button><b>${n}</b><button data-n="1" aria-label="Thêm">+</button></div><button class="ok"${f?'':' disabled'}>${f?`Thêm ${n} ${F[f][1]} ${F[f][0].toLowerCase()}`:'Chọn món'}</button></div>`};r();
+  s.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.matches('.x'))return close();if(b.dataset.f)f=b.dataset.f;if(b.dataset.n)n=Math.max(1,Math.min(30,n+ +b.dataset.n));if(b.matches('.ok')&&f){close();return this.add(f,k,n)}r()}}
+ zoneAt(x,y){const p=new DOMPoint(x,y).matrixTransform(this.svg.getScreenCTM().inverse());return Object.keys(Z).find(k=>{const [,zx,zy,w,h]=Z[k];return p.x>=zx-14&&p.x<=zx+w+14&&p.y>=zy-h-8&&p.y<=zy+14})}
+ inside(x,y){const b=this.svg.getBoundingClientRect();return x>=b.left&&x<=b.right&&y>=b.top&&y<=b.bottom}
+ bind(){const sv=this.svg;
+  sv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||this.pin!=null||this.dg)return;const g=e.target.closest('.it');g?this.show(+g.dataset.i):this.hide()});
+  sv.addEventListener('pointerleave',()=>{if(this.pin==null)this.hide()});
+  this.tip.addEventListener('click',e=>{const a=e.target.dataset.a,i=this.pin;if(!a)return;const d=this.items[i];if(a==='+')this.add(d[0],d[1],1);else this.take(i,a==='x'?d[2]:1);this.items[i]===d?this.show(i,true):this.hide()});
+  sv.addEventListener('click',e=>{if(this.moved){this.moved=false;return}const g=e.target.closest('.it'),z=e.target.closest('.zone');if(g)return this.show(+g.dataset.i,true);if(this.pin!=null)return this.hide();if(z&&!this.drag)this.sheet(z.dataset.z)});
+  if(!this.drag)return;
+  this.el.addEventListener('pointerdown',e=>{const it=e.target.closest('.it'),fd=e.target.closest('.food');if(!it&&!fd)return;if(e.pointerType==='mouse')e.preventDefault();
+   const i=it?+it.dataset.i:null,f=fd?fd.dataset.f:this.items[i][0],sx=e.clientX,sy=e.clientY;let gh=null;
+   const mv=ev=>{if(!gh){if(Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;this.dg=true;this.hide();gh=document.createElement('div');gh.className='ghost';gh.innerHTML=ic(f,46)+'<i></i>';document.body.append(gh);it&&(it.style.opacity=.25)}
+     gh.style.left=ev.clientX+'px';gh.style.top=ev.clientY+'px';const k=this.zoneAt(ev.clientX,ev.clientY);sv.querySelectorAll('.zone').forEach(z=>z.classList.toggle('on',z.dataset.z===k));
+     gh.lastChild.textContent=k?Z[k][0]:this.inside(ev.clientX,ev.clientY)?'':i!=null?'Lấy ra':''};
+   const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(!gh)return;gh.remove();this.dg=false;this.moved=!!it&&sv.contains(document.elementFromPoint(ev.clientX,ev.clientY));setTimeout(()=>this.moved=false,50);
+     const k=ev.type==='pointerup'&&this.zoneAt(ev.clientX,ev.clientY);
+     if(ev.type==='pointercancel')return this.draw();
+     if(i==null){if(k)this.add(f,k,1);return this.svg.querySelectorAll('.on').forEach(z=>z.classList.remove('on'))}
+     const d=this.items[i];if(!k&&!this.inside(ev.clientX,ev.clientY))return this.take(i,1);if(!k||k===d[1])return this.draw();
+     this.save(`Đã chuyển ${F[f][0].toLowerCase()} sang ${Z[k][0].toLowerCase()}`,()=>{d[2]--;const t=this.items.find(x=>x[0]===f&&x[1]===k);t?t[2]++:this.items.push([f,k,1,d[3]])})};
+   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)})}
+}
+const A=new Fridge('A',false),B=new Fridge('B',true);
+</script></body></html>

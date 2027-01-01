@@ -1,0 +1,149 @@
+/* =========================================================
+   OOPS — DESIGN TOKENS (tầng 1)
+   Nguồn duy nhất cho màu, chữ, khoảng cách, bo góc, kính, chuyển động.
+   Component chỉ dùng biến ở đây. Xem docs/DESIGN.md.
+   ========================================================= */
+:root {
+  /* ---------- 1. MÀU ---------- */
+  /* Nền */
+  --color-bg:            #F3F5F4;
+  --color-surface:       #FFFFFF;
+
+  /* Chữ (mực) */
+  --color-ink:           #0B1D1E;  /* chữ chính, nút chính */
+  --color-ink-2:         #5D6E6F;  /* chữ phụ, nhãn */
+  --color-ink-3:         #6B7B7C;  /* chú thích (đạt tương phản ~4.6:1) */
+  --color-ink-4:         #A9B4B5;  /* khoản đã đưa, placeholder, tháng chưa tới — KHÔNG dùng cho chữ cần đọc */
+
+  /* Nhấn */
+  --color-aqua:          #85CED1;  /* Aqua Splash — nhấn chính */
+  --color-aqua-strong:   #2A8C90;  /* trạng thái tốt, link, "đã đưa đủ" */
+  --color-coral:         #E07A5F;  /* "còn nợ", nguy hiểm, xóa */
+
+  /* Đường kẻ */
+  --color-line:          rgba(11, 29, 30, 0.07);  /* kẻ giữa các dòng */
+  --color-border:        rgba(11, 29, 30, 0.14);  /* viền chip, viền icon */
+
+  /* Biểu đồ — theo thứ tự nhóm lớn → nhỏ */
+  --chart-1: #2A8C90;
+  --chart-2: #4FA8AD;
+  --chart-3: #85CED1;
+  --chart-4: #BFE5E6;
+  --chart-rest: #DFE6E5;
+
+  /* ---------- 2. KHOẢNG CÁCH (lưới 4px) ---------- */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  --screen-x:      var(--space-6);   /* lề trái/phải mọi màn */
+  --screen-max:    480px;            /* bề ngang tối đa của nội dung */
+  --safe-top:      env(safe-area-inset-top, 0px);
+  --safe-bottom:   env(safe-area-inset-bottom, 0px);
+  --screen-top:    calc(var(--safe-top) + var(--space-4));  /* dưới tai thỏ / Dynamic Island */
+  --key-h:         52px;
+  --nav-space:     calc(var(--size-nav) + var(--space-6) + var(--safe-bottom) + var(--space-8));             /* chiều cao 1 phím số */
+  --section-gap:   var(--space-8);   /* giữa các khối lớn */
+  --row-y:         var(--space-3);   /* padding trên/dưới 1 dòng list */
+  --row-gap:       var(--space-3);   /* icon ↔ chữ trong dòng */
+
+  /* ---------- 3. CHỮ ---------- */
+  --font: "Be Vietnam Pro", -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
+
+  /* 6 cỡ duy nhất. Không thêm cỡ mới. */
+  --text-label:   11px;  /* nhãn VIẾT HOA */
+  --text-caption: 13px;  /* chú thích, chip, nút phụ */
+  --text-body:    15px;  /* nội dung, nút chính, tên khoản */
+  --text-title:   clamp(26px, 7.6vw, 30px);  /* tiêu đề màn */
+  --text-amount:  clamp(42px, 13.3vw, 52px); /* số tiền lớn (hero): 375→~50, 390+→52 */
+  --text-input:   clamp(52px, 16.4vw, 64px); /* số tiền đang nhập */
+  --text-field:   16px;  /* ô nhập thật (ghi chú). ≥16 để iOS KHÔNG tự zoom */
+
+  --weight-light:   300; /* chỉ cho title, amount, input, phím số */
+  --weight-regular: 400;
+  --weight-medium:  500; /* nhấn mạnh duy nhất. Không dùng 600/700 */
+
+  --tracking-label: 0.14em;
+  --tracking-num:   -0.02em;
+
+  /* ---------- 4. KÍCH THƯỚC ---------- */
+  --size-icon:        20px;  /* icon mặc định */
+  --size-icon-sm:     16px;  /* icon trong chip, nút, chú thích */
+  --stroke-icon:      1.6;
+
+  --size-avatar:      36px;  /* icon nhóm / avatar trong list */
+  --size-control-sm:  40px;  /* nút tròn góc trên, chip */
+  --size-control:     44px;  /* nút chính cỡ thường (tối thiểu chạm) */
+  --size-control-lg:  56px;  /* nút Lưu, nút toàn chiều ngang */
+  --size-fab:         60px;  /* nút + */
+  --size-nav:         60px;  /* thanh menu */
+
+  /* ---------- 5. BO GÓC ---------- */
+  --radius-sm:   10px;   /* cột biểu đồ, ô nhỏ */
+  --radius-md:   16px;   /* thẻ, ô input */
+  --radius-lg:   24px;   /* thẻ lớn, sheet */
+  --radius-full: 999px;  /* nút, chip, avatar, menu */
+
+  /* ---------- 6. KÍNH (Liquid Glass) ---------- */
+  --glass-bg:     rgba(255, 255, 255, 0.42);
+  --glass-blur:   blur(30px) saturate(190%);
+  --glass-border: 0.5px solid rgba(255, 255, 255, 0.9);
+  --glass-shadow: inset 0 1px 1px rgba(255,255,255,.95),
+                  inset 0 -1px 1px rgba(255,255,255,.35),
+                  0 10px 30px rgba(11,29,30,.08);
+
+  /* ---------- 7. CHUYỂN ĐỘNG ---------- */
+  --dur-fast: 120ms;  /* nhấn nút */
+  --dur-base: 220ms;  /* đổi tab, mở/thu gọn */
+  --dur-sheet: 360ms; /* mở màn Thêm */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+:root {
+  --color-coral-soft: rgba(224, 122, 95, 0.12);
+  --color-aqua-soft:  rgba(133, 206, 209, 0.28);
+  --color-scrim:      rgba(11, 29, 30, 0.28);
+  --size-key-pin:     76px;
+  --size-dot:         13px;
+  --shadow-sheet:     0 -10px 40px rgba(11, 29, 30, 0.12);
+  --z-nav: 10; --z-sheet: 20; --z-toast: 30;
+}
+
+/* ---------- RESPONSIVE: theo CHIỀU CAO (iPhone khác nhau chủ yếu ở đây) ---------- */
+/* Máy thấp: iPhone SE / 8 / mini (≤ 700px) */
+@media (max-height: 700px) {
+  :root {
+    --key-h: 44px;
+    --section-gap: var(--space-6);
+    --text-input: clamp(48px, 14vw, 56px);
+  }
+  .hide-on-short { display: none; }
+}
+/* Máy cao: Pro Max / Plus (≥ 900px) */
+@media (min-height: 900px) {
+  :root { --key-h: 60px; }
+}
+
+/* Màn hẹp (iPhone SE 1, máy Android nhỏ) */
+@media (max-width: 359px) {
+  :root { --screen-x: var(--space-4); }
+}
+
+/* Xoay ngang: không hỗ trợ, nhắc xoay lại */
+.rotate-hint { display: none; }
+@media (orientation: landscape) and (max-height: 500px) {
+  #app { display: none; }
+  .rotate-hint { display: flex; height: 100dvh; align-items: center; justify-content: center; color: var(--color-ink-2); font-size: var(--text-body); }
+}
+
+/* Người dùng bật "Giảm chuyển động" */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
+}
+

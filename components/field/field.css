@@ -1,0 +1,8 @@
+oops-field { display: block; margin-top: var(--space-4); }
+.field { display: flex; flex-direction: column; gap: var(--space-2); }
+.field-hint { font-size: var(--text-caption); color: var(--color-ink-3); line-height: 1.45; }
+.input { width: 100%; min-height: var(--size-control-lg); padding: 0 var(--space-4); border-radius: var(--radius-md); border: .5px solid var(--color-border); background: rgba(255,255,255,.8); outline: none; }
+.input:focus { border-color: var(--color-aqua-strong); box-shadow: 0 0 0 3px var(--color-aqua-soft); }
+textarea.input { padding: var(--space-3) var(--space-4); min-height: 96px; resize: none; font-family: ui-monospace, Menlo, monospace; font-size: var(--text-field); }
+/* Mũi tên tự vẽ: của trình duyệt dính sát mép phải, và iPhone hiện khác máy tính */
+select.input { appearance: none; -webkit-appearance: none; padding-right: var(--space-10); background: rgba(255,255,255,.8) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235F6B6E' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right var(--space-4) center / 18px; }

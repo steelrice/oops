@@ -1,0 +1,7 @@
+oops-cat-bar { display: block; }
+.mbar { display: flex; align-items: center; gap: var(--row-gap); padding: var(--row-y) 0; }
+.mbar-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.mbar-top { display: flex; justify-content: space-between; gap: var(--space-2); }
+.mbar-top .num { font-weight: var(--weight-medium); white-space: nowrap; }
+.mbar-track { height: 4px; border-radius: 2px; background: rgba(11,29,30,.06); overflow: hidden; }
+.mbar-track span { display: block; height: 100%; border-radius: 2px; }

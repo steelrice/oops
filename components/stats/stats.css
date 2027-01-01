@@ -1,0 +1,7 @@
+oops-stats { display: block; }
+.stats { display: flex; border-radius: var(--radius-md); background: rgba(255,255,255,.6); box-shadow: 0 0 0 .5px rgba(11,29,30,.06); }
+.stat { flex: 1 1 auto; padding: var(--space-3); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.stat + .stat { border-left: .5px solid var(--color-line); }
+.stat .t-label { font-size: 10px; letter-spacing: .08em; white-space: nowrap; }
+.stat-v { font-size: var(--text-body); font-weight: var(--weight-medium); white-space: nowrap; }
+@media (max-width: 380px) { .stat { padding: var(--space-3) var(--space-2); } .stat .t-label { letter-spacing: .04em; } }

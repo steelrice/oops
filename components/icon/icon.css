@@ -1,0 +1,4 @@
+oops-icon { display: inline-flex; flex: none; }
+.icon { width: var(--size-icon); height: var(--size-icon); fill: none; stroke: currentColor; stroke-width: var(--stroke-icon); stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.icon-sm { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.icon-lg { width: 24px; height: 24px; }

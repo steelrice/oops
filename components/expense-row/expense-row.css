@@ -1,0 +1,16 @@
+oops-expense-row { display: block; }
+.erow { position: relative; overflow: hidden; border-bottom: .5px solid var(--color-line); }
+oops-expense-row:last-child .erow { border-bottom: 0; }
+.erow-fg { position: relative; z-index: 1; display: flex; align-items: center; gap: var(--row-gap); padding: var(--row-y) 0; background: transparent; touch-action: pan-y; transition: transform var(--dur-base) var(--ease); cursor: pointer; user-select: none; -webkit-user-select: none; }
+.erow-bg { position: absolute; inset: 0; display: none; align-items: center; gap: var(--space-2); padding: 0 var(--space-4); font-size: var(--text-caption); font-weight: var(--weight-medium); }
+.erow-bg-l { background: var(--color-aqua); color: var(--color-ink); }
+.erow-bg-r { background: var(--color-coral); color: #fff; justify-content: flex-end; }
+.erow[data-dir="l"] .erow-bg-l, .erow[data-dir="r"] .erow-bg-r { display: flex; }
+/* Chỉ phủ nền khi đang vuốt, bình thường trong suốt để thấy gradient phía sau */
+.erow[data-dir] .erow-fg { background: var(--color-bg); }
+.erow-icon { width: var(--size-avatar); height: var(--size-avatar); border-radius: 50%; border: .5px solid var(--color-border); display: flex; align-items: center; justify-content: center; color: var(--color-aqua-strong); flex: none; }
+.erow-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.erow-title, .erow-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.erow-sub { font-size: var(--text-caption); color: var(--color-ink-3); margin-top: 2px; }
+.erow.is-paid .erow-title, .erow.is-paid .amount, .erow.is-paid .erow-icon { color: var(--color-ink-4); }
+.tag { display: inline-block; font-size: 10px; padding: 1px 7px; border-radius: var(--radius-sm); background: var(--color-aqua-soft); color: var(--color-aqua-strong); margin-left: var(--space-2); vertical-align: 2px; font-weight: var(--weight-medium); }

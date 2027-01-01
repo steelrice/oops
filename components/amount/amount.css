@@ -1,0 +1,8 @@
+oops-amount { display: inline-flex; flex: none; }
+.amount { white-space: nowrap; }
+.amount sup { font-size: max(.42em, 10px); vertical-align: .9em; margin-left: 2px; font-weight: var(--weight-regular); }
+.amount-hero { font-size: var(--text-amount); font-weight: var(--weight-light); line-height: 1.05; }
+.amount-lg { font-size: var(--text-title); font-weight: var(--weight-light); }
+.amount-md { font-size: var(--text-body); font-weight: var(--weight-medium); }
+.amount-sm { font-size: var(--text-caption); }
+.amount-md sup, .amount-sm sup { font-size: inherit; vertical-align: baseline; margin: 0; font-weight: inherit; }

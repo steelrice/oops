@@ -1,0 +1,6 @@
+oops-section { display: block; margin-top: var(--section-gap); }
+.sec-head { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: var(--size-control-sm); text-align: left; }
+.sec-meta { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-caption); color: var(--color-ink-3); }
+.sec-chev { transition: transform var(--dur-base) var(--ease); transform: rotate(180deg); }
+.sec.is-collapsed .sec-chev { transform: none; }
+.sec.is-collapsed .sec-body { display: none; }
