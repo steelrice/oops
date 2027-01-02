@@ -14,7 +14,7 @@ Chạy ở máy thì dữ liệu chỉ lưu trong trình duyệt, không gọi G
 Test phần tính tiền:
 
 ```bash
-node --test tests/
+node --test tests/*.js
 ```
 
 ## Đưa lên GitHub (làm 1 lần)
