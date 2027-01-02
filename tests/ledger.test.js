@@ -1,4 +1,4 @@
-// Chạy: node --test tests/
+// Chạy: node --test tests/*.js
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { applyOp, emptyMonth, summarize, planSelected, planAmount } from '../core/ledger.js';
